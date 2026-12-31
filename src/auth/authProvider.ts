@@ -206,6 +206,7 @@ export class AuthProvider {
     if (this.isTokenExpired()) {
       const refreshed = await this.refreshAccessToken();
       if (!refreshed) {
+        await this.clearAuth();
         throw new Error('UNAUTHORIZED');
       }
     }
